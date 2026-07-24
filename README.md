@@ -70,7 +70,7 @@ Internet (attackers / scanners)
 
 ## The attack map
 
-![Global attack map showing failed logon attempts by source location](screenshots/attack-map.png)
+<img width="1212" height="872" alt="image" src="https://github.com/user-attachments/assets/317e1c06-9b8b-4f98-beab-f49d4346b746" />
 
 Each point marks the geolocated source of failed logon attempts; size and color scale with attack volume. The dominant red cluster over the Netherlands is a single high-volume source responsible for the large majority of all traffic.
 
