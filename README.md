@@ -114,7 +114,7 @@ The watchlist holds roughly 54,000 IP-range rows. Any IP with no matching range 
 
 ## Reproducing this lab
 
-See [`docs/BUILD.md`](docs/BUILD.md) for the full step-by-step guide, including cost and safety notes.
+See [`docs/build.md`](docs/build.md) for the full step-by-step guide, including cost and safety notes.
 
 ---
 
