@@ -28,12 +28,22 @@ This lab intentionally exposes a Windows machine to the internet. Before startin
 
 ---
 
+## Step 1.5 — Create a virtual network
+
+1. Azure Portal → **Virtual networks** → **Create**, in your resource group and the same region.
+2. Accept the default address space (e.g. `10.0.0.0/16`) and default subnet (e.g. `10.0.0.0/24`) — the specific ranges don't matter for a single-VM lab.
+3. Create it **before** the VM so you can place the VM directly into this network in the next step.
+
+*Why:* every Azure VM has to live inside a virtual network (VNet) — it's the private network boundary the VM's NIC attaches to. Deploying the VNet yourself first (rather than letting the VM wizard auto-generate one) means the honeypot sits in a network you defined and control, fully isolated with no peering to anything else. That isolation is the whole reason it's safe to expose the box: even after it's compromised, there's nothing else in the VNet for an attacker to pivot to.
+
+---
+
 ## Step 2 — Deploy the Windows VM
 
 1. **Virtual machines** → **Create** → **Azure virtual machine**.
 2. Put it in your resource group. Image: **Windows 10** or **Windows Server**. Size: the smallest cheap option (e.g. B1s/B2s).
 3. Set a username and a strong password — these are throwaway.
-4. On the **Networking** tab, allow **RDP (3389)** inbound for now so you can connect.
+4. On the **Networking** tab, place the VM in the **virtual network you created in Step 1.5** (not a new auto-generated one), and allow **RDP (3389)** inbound for now so you can connect.
 5. Review + create.
 
 *Why:* this VM is the honeypot. It does no real work; its only job is to sit exposed and get attacked.
