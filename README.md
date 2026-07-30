@@ -12,7 +12,7 @@ Over the collection window, the honeypot recorded **47,000+ failed logon attempt
 
 ## What this project demonstrates
 
-- Deploying and exposing a cloud VM as a honeypot using Azure Network Security Groups
+- Deploying and exposing a cloud VM and cloud Virtual Network as a honeypot using Azure Network Security Groups
 - Centralized log collection with a Log Analytics Workspace and Microsoft Sentinel (Azure's cloud SIEM)
 - Writing KQL to parse, filter, and analyze security telemetry
 - Enriching raw log data with an external geolocation dataset via a Sentinel watchlist
@@ -23,10 +23,11 @@ Over the collection window, the honeypot recorded **47,000+ failed logon attempt
 ## Architecture
 
 ```
-Internet (attackers / scanners)
+Internet (attackers/scanners)
         |
         v
-[ Windows VM ]  <-- RDP (3389) + SMB (445) exposed via NSG
+[ Windows Virtual Network ] <-- <-- RDP (3389) + SMB (445) exposed via NSG
+[ Windows VM ]  <-- Firewalls disabled
         |
         |  Windows Security Event log (Event ID 4625 = failed logon)
         v
