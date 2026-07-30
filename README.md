@@ -26,7 +26,7 @@ Over the collection window, the honeypot recorded **47,000+ failed logon attempt
 Internet (attackers/scanners)
         |
         v
-[ Windows Virtual Network ] <-- <-- RDP (3389) + SMB (445) exposed via NSG
+[ Windows Virtual Network ] <-- RDP (3389) + SMB (445) exposed via NSG
 [ Windows VM ]  <-- Firewalls disabled
         |
         |  Windows Security Event log (Event ID 4625 = failed logon)
